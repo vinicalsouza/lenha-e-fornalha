@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenha &amp; Fornalha — Comida Mineira no Fogão a Lenha | São Roque-SP</title>
+<meta name="description" content="Restaurante Lenha & Fornalha em São Roque-SP, na Rota do Vinho. Comida mineira de verdade, feita no fogão a lenha: feijão tropeiro, leitão à pururuca, frango com quiabo e sobremesas caseiras. Ambiente rústico e aconchegante para famílias e turistas.">
+<meta name="theme-color" content="#3b2416">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --madeira:#3b2416;
+    --madeira-escura:#241408;
+    --marrom:#5a3a22;
+    --terracota:#b4552d;
+    --brasa:#e07b39;
+    --fogo:#f2a541;
+    --creme:#f7ecd9;
+    --creme-claro:#fdf7ea;
+    --papel:#fffaf0;
+    --texto:#3a2a1c;
+    --texto-suave:#6d5741;
+    --sombra:0 10px 30px rgba(36,20,8,.18);
+    --raio:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Source Sans 3",system-ui,-apple-system,sans-serif;
+    background:var(--creme);
+    color:var(--texto);
+    line-height:1.6;
+    font-size:17px;
+  }
+  h1,h2,h3,.serif{font-family:"Fraunces",Georgia,serif;line-height:1.15;color:var(--madeira)}
+  img,svg{display:block;max-width:100%}
+  a{color:var(--terracota)}
+  .container{width:min(1120px,92%);margin:0 auto}
+  section{padding:72px 0}
+  .section-tag{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.18em;
+    text-transform:uppercase;color:var(--terracota);
+    border:1.5px solid var(--terracota);border-radius:999px;padding:4px 14px;margin-bottom:14px;
+  }
+  .section-title{font-size:clamp(1.9rem,4.5vw,2.7rem);font-weight:900;margin-bottom:12px}
+  .section-sub{color:var(--texto-suave);max-width:640px}
+
+  /* ---------- Barra superior ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:linear-gradient(180deg,var(--madeira-escura),var(--madeira));
+    box-shadow:0 4px 18px rgba(0,0,0,.35);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .logo svg{width:40px;height:40px;flex:none}
+  .logo-txt{font-family:"Fraunces",serif;font-weight:900;font-size:1.25rem;color:var(--creme);line-height:1}
+  .logo-txt small{display:block;font-family:"Source Sans 3",sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--fogo);margin-top:3px}
+  .nav-links{display:none;list-style:none;gap:28px}
+  .nav-links a{color:var(--creme);text-decoration:none;font-weight:600;font-size:.98rem}
+  .nav-links a:hover{color:var(--fogo)}
+  .nav-cta{display:none}
+  .menu-btn{
+    background:none;border:2px solid var(--brasa);border-radius:10px;color:var(--creme);
+    font-size:1.3rem;width:46px;height:46px;cursor:pointer;line-height:1;
+  }
+  .nav-mobile{display:none;background:var(--madeira-escura);padding:10px 0 18px}
+  .nav-mobile.open{display:block}
+  .nav-mobile a{display:block;color:var(--creme);text-decoration:none;font-weight:600;padding:10px 4%;border-top:1px solid rgba(247,236,217,.12)}
+  @media(min-width:860px){
+    .nav-links{display:flex}
+    .nav-cta{display:inline-block}
+    .menu-btn{display:none}
+    .nav-mobile{display:none!important}
+  }
+
+  .btn{
+    display:inline-block;text-decoration:none;font-weight:700;border-radius:999px;
+    padding:14px 28px;font-size:1rem;transition:transform .15s ease,box-shadow .15s ease;border:2px solid transparent;cursor:pointer;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-brasa{background:linear-gradient(135deg,var(--brasa),var(--terracota));color:#fff;box-shadow:0 8px 20px rgba(180,85,45,.4)}
+  .btn-contorno{border-color:var(--creme);color:var(--creme);background:rgba(0,0,0,.15)}
+  .btn-madeira{background:var(--madeira);color:var(--creme)}
+  .btn-pequeno{padding:10px 20px;font-size:.92rem}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;color:var(--creme);text-align:center;overflow:hidden;
+    background:
+      radial-gradient(ellipse 90% 55% at 50% 108%,rgba(242,165,65,.55),transparent 60%),
+      radial-gradient(ellipse 60% 40% at 50% 112%,rgba(224,123,57,.75),transparent 65%),
+      linear-gradient(180deg,#241408 0%,#3b2416 55%,#5a3a22 100%);
+    padding:84px 0 110px;
+  }
+  .hero::before{ /* textura de tábuas de madeira */
+    content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+    background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(0,0,0,.55) 118px 121px),
+               repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 3px,transparent 3px 7px);
+  }
+  .hero .container{position:relative;z-index:2}
+  .hero-badge{
+    display:inline-block;background:rgba(0,0,0,.35);border:1px solid rgba(242,165,65,.6);
+    color:var(--fogo);border-radius:999px;padding:6px 18px;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:22px;
+  }
+  .hero h1{color:var(--creme-claro);font-size:clamp(2.7rem,8vw,4.8rem);font-weight:900;text-shadow:0 4px 24px rgba(0,0,0,.5)}
+  .hero h1 .amp{color:var(--fogo)}
+  .hero p.slogan{font-family:"Fraunces",serif;font-size:clamp(1.2rem,3.4vw,1.7rem);font-style:italic;color:#f3ddba;max-width:720px;margin:18px auto 8px}
+  .hero p.sub{color:#e8d3ae;max-width:560px;margin:0 auto 32px}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .hero-fogao{width:min(520px,88%);margin:44px auto 0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+  .brasa-anim{animation:pulsar 2.6s ease-in-out infinite;transform-origin:center}
+  .brasa-anim2{animation:pulsar 3.4s ease-in-out infinite reverse;transform-origin:center}
+  @keyframes pulsar{0%,100%{opacity:.75}50%{opacity:1}}
+  .hero-info{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:36px}
+  .hero-info span{background:rgba(0,0,0,.35);border:1px solid rgba(247,236,217,.25);border-radius:999px;padding:7px 16px;font-size:.9rem;font-weight:600}
+
+  /* ---------- Sobre ---------- */
+  .sobre-grid{display:grid;gap:36px;align-items:center}
+  @media(min-width:860px){.sobre-grid{grid-template-columns:1.05fr .95fr}}
+  .sobre-txt p{margin-bottom:16px;color:var(--texto)}
+  .sobre-txt p strong{color:var(--terracota)}
+  .panela-card{
+    background:linear-gradient(160deg,var(--marrom),var(--madeira));
+    border-radius:var(--raio);padding:30px;color:var(--creme);box-shadow:var(--sombra);text-align:center;
+  }
+  .panela-card svg{width:min(300px,80%);margin:0 auto 14px}
+  .panela-card h3{color:var(--fogo);font-size:1.35rem;margin-bottom:6px}
+  .panela-card p{color:#ecd9b8;font-size:.98rem}
+  .sobre-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
+  .sobre-numeros div{background:var(--papel);border:1px solid #ead9bd;border-radius:12px;padding:14px 8px;text-align:center}
+  .sobre-numeros b{display:block;font-family:"Fraunces",serif;font-size:1.5rem;color:var(--terracota)}
+  .sobre-numeros span{font-size:.82rem;color:var(--texto-suave);font-weight:600}
+
+  /* ---------- Cardápio ---------- */
+  .cardapio{background:linear-gradient(180deg,var(--creme-claro),var(--creme))}
+  .filtros{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
+  .filtro{
+    border:2px solid var(--marrom);background:transparent;color:var(--marrom);
+    border-radius:999px;padding:9px 20px;font-weight:700;font-size:.95rem;cursor:pointer;font-family:inherit;
+  }
+  .filtro:hover{background:#efe0c6}
+  .filtro.ativo{background:var(--madeira);color:var(--creme);border-color:var(--madeira)}
+  .menu-grid{display:grid;gap:18px}
+  @media(min-width:700px){.menu-grid{grid-template-columns:1fr 1fr}}
+  .prato{
+    background:var(--papel);border:1px solid #ead9bd;border-radius:var(--raio);
+    padding:20px 22px;box-shadow:0 4px 14px rgba(90,58,34,.08);display:flex;flex-direction:column;gap:6px;
+  }
+  .prato.oculto{display:none}
+  .prato-topo{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  .prato h3{font-size:1.22rem;font-weight:700}
+  .prato .preco{font-family:"Fraunces",serif;font-weight:900;color:var(--terracota);font-size:1.15rem;white-space:nowrap}
+  .prato p{color:var(--texto-suave);font-size:.96rem}
+  .prato .cat{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa)}
+  .prato .selo{align-self:flex-start;background:#f6e3c2;color:#8a5a17;border-radius:999px;font-size:.75rem;font-weight:700;padding:3px 12px}
+  .cardapio-nota{margin-top:26px;color:var(--texto-suave);font-size:.92rem;text-align:center}
+
+  /* ---------- Experiência ---------- */
+  .exp-grid{display:grid;gap:18px;margin-top:34px}
+  @media(min-width:700px){.exp-grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:1020px){.exp-grid{grid-template-columns:repeat(4,1fr)}}
+  .exp-card{background:var(--papel);border:1px solid #ead9bd;border-radius:var(--raio);padding:26px 22px;box-shadow:0 4px 14px rgba(90,58,34,.08);text-align:center}
+  .exp-card .icone{width:64px;height:64px;margin:0 auto 14px;background:radial-gradient(circle at 50% 65%,#f7c873,var(--brasa) 60%,var(--terracota));border-radius:50%;display:flex;align-items:center;justify-content:center}
+  .exp-card .icone svg{width:34px;height:34px}
+  .exp-card h3{font-size:1.15rem;margin-bottom:8px}
+  .exp-card p{color:var(--texto-suave);font-size:.95rem}
+
+  /* ---------- Depoimentos ---------- */
+  .depoimentos{background:linear-gradient(180deg,var(--madeira) 0%,var(--madeira-escura) 100%);color:var(--creme)}
+  .depoimentos .section-title{color:var(--creme-claro)}
+  .depoimentos .section-tag{color:var(--fogo);border-color:var(--fogo)}
+  .depo-grid{display:grid;gap:18px;margin-top:34px}
+  @media(min-width:860px){.depo-grid{grid-template-columns:repeat(3,1fr)}}
+  .depo{background:rgba(247,236,217,.06);border:1px solid rgba(247,236,217,.18);border-radius:var(--raio);padding:26px}
+  .depo .estrelas{color:var(--fogo);font-size:1.05rem;letter-spacing:3px;margin-bottom:12px}
+  .depo p{font-style:italic;color:#f3e6cd}
+  .depo footer{margin-top:16px;font-weight:700;color:var(--creme-claro);font-style:normal}
+  .depo footer span{display:block;font-weight:400;font-size:.88rem;color:#cdb691}
+
+  /* ---------- Reserva / visita ---------- */
+  .visita-grid{display:grid;gap:30px}
+  @media(min-width:900px){.visita-grid{grid-template-columns:1fr 1fr}}
+  .info-card,.form-card{background:var(--papel);border:1px solid #ead9bd;border-radius:var(--raio);padding:30px;box-shadow:var(--sombra)}
+  .info-card h3,.form-card h3{font-size:1.4rem;margin-bottom:16px}
+  .info-lista{list-style:none}
+  .info-lista li{padding:12px 0;border-bottom:1px dashed #e3cfa8;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .info-lista li:last-child{border-bottom:none}
+  .info-lista b{color:var(--madeira)}
+  .info-lista span{color:var(--texto-suave);text-align:right}
+  .form-card label{display:block;font-weight:700;font-size:.92rem;margin:14px 0 6px;color:var(--madeira)}
+  .form-card input,.form-card select{
+    width:100%;padding:12px 14px;border:1.5px solid #d9c39c;border-radius:10px;font:inherit;background:#fff;color:var(--texto);
+  }
+  .form-card input:focus,.form-card select:focus{outline:3px solid rgba(224,123,57,.45);border-color:var(--brasa)}
+  .form-msg{display:none;margin-top:16px;background:#eef6e3;border:1px solid #b7d493;color:#3d5c1e;border-radius:10px;padding:12px 16px;font-weight:600}
+  .form-msg.visivel{display:block}
+
+  /* ---------- Rodapé ---------- */
+  footer.site{background:var(--madeira-escura);color:#d9c39c;padding:44px 0 30px;text-align:center}
+  footer.site .logo-txt{font-size:1.4rem}
+  footer.site p{font-size:.92rem;margin-top:10px}
+  footer.site .creditos{margin-top:22px;padding-top:18px;border-top:1px solid rgba(247,236,217,.15);font-size:.82rem;color:#a98f66}
+
+  /* ---------- WhatsApp flutuante ---------- */
+  .whats{
+    position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;
+    background:#25d366;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.35);text-decoration:none;
+  }
+  .whats:hover{transform:scale(1.07)}
+  .whats svg{width:32px;height:32px}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <a class="logo" href="#inicio" aria-label="Lenha e Fornalha — página inicial">
+      <svg viewBox="0 0 48 48" role="img" aria-label="Chama sobre lenha">
+        <path d="M24 4c3 6-4 8-2 13 1.2 3 5 3.4 6 .6 3.4 2.6 5 6 5 10a9 9 0 1 1-18 0c0-5 3-8 5-11 1 1.8 2.4 2.4 4 2C22.4 14 21 9 24 4z" fill="#f2a541"/>
+        <path d="M24 20c1.4 2.6-1.8 3.8-.8 6.2.7 1.7 3 1.8 3.6.2 1.8 1.6 2.7 3.4 2.7 5.4a5.5 5.5 0 1 1-11 0c0-2.6 1.6-4.4 2.8-6 .5 1 1.3 1.5 2.2 1.4C22.7 25 22.8 22.4 24 20z" fill="#e07b39"/>
+        <rect x="8" y="40" width="32" height="5" rx="2.5" transform="rotate(-4 24 42)" fill="#8a5a33"/>
+        <rect x="8" y="41" width="32" height="5" rx="2.5" transform="rotate(5 24 43)" fill="#5a3a22"/>
+      </svg>
+      <span class="logo-txt">Lenha &amp; Fornalha<small>Restaurante Mineiro</small></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#experiencia">Experiência</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="#visita">Horários &amp; Local</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-brasa btn-pequeno nav-cta" href="#reserva">Reservar mesa</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMobile">☰</button>
+  </div>
+  <nav class="nav-mobile" id="navMobile" aria-label="Menu móvel">
+    <a href="#sobre">Sobre</a>
+    <a href="#cardapio">Cardápio</a>
+    <a href="#experiencia">Experiência</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#visita">Horários &amp; Local</a>
+    <a href="#reserva">Reservar mesa</a>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="inicio">
+    <div class="container">
+      <span class="hero-badge">São Roque-SP · Rota do Vinho</span>
+      <h1>Lenha <span class="amp">&amp;</span> Fornalha</h1>
+      <p class="slogan">“Comida mineira de verdade, direto do fogão a lenha.”</p>
+      <p class="sub">Feijão tropeiro fumegante, leitão à pururuca crocante e aquele cheirinho de lenha queimando que abraça a gente logo na porta.</p>
+      <div class="hero-btns">
+        <a class="btn btn-brasa" href="#cardapio">Ver cardápio</a>
+        <a class="btn btn-contorno" href="#" aria-label="Reservar mesa pelo WhatsApp">Reservar mesa no WhatsApp</a>
+      </div>
+
+      <svg class="hero-fogao" viewBox="0 0 520 250" role="img" aria-label="Ilustração de um fogão a lenha com panela de barro e chamas">
+        <!-- boca do fogão -->
+        <rect x="90" y="70" width="340" height="150" rx="14" fill="#2a1a0e"/>
+        <rect x="90" y="70" width="340" height="150" rx="14" fill="none" stroke="#8a5a33" stroke-width="5"/>
+        <!-- chapa -->
+        <rect x="70" y="52" width="380" height="22" rx="9" fill="#1c1108"/>
+        <!-- panela de barro -->
+        <path d="M185 52c0-26 34-40 75-40s75 14 75 40z" fill="#7a4326"/>
+        <rect x="172" y="48" width="176" height="10" rx="5" fill="#5f3319"/>
+        <circle cx="260" cy="30" r="7" fill="#3b2416"/>
+        <!-- vapor -->
+        <path d="M225 6c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" transform="translate(0,26)"/>
+        <path d="M262 2c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".4" transform="translate(0,26)"/>
+        <path d="M298 6c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" transform="translate(0,26)"/>
+        <!-- fornalha com fogo -->
+        <path d="M205 220v-52a55 40 0 0 1 110 0v52z" fill="#170c04"/>
+        <path class="brasa-anim" d="M260 128c7 13-8 17-4.5 27 2 6 10 7 12 1 7 6 10 13 10 21a17.5 17.5 0 1 1-35 0c0-10 6-17 10-23 2 4 5 5.4 8.5 4.4C259.4 147 256 138 260 128z" fill="#f2a541"/>
+        <path class="brasa-anim2" d="M260 152c4 7-4.5 9.6-2.5 15.4 1.2 3.4 5.8 3.8 7 .6 4 3.4 5.8 7.4 5.8 11.8a10.3 10.3 0 1 1-20.6 0c0-5.8 3.4-9.8 5.8-13.2 1.2 2.2 3 3 5 2.4-.9-6 0-11.6-.5-17z" fill="#e07b39"/>
+        <!-- lenha -->
+        <rect x="222" y="196" width="76" height="13" rx="6.5" transform="rotate(-7 260 202)" fill="#8a5a33"/>
+        <rect x="224" y="200" width="72" height="13" rx="6.5" transform="rotate(8 260 206)" fill="#5a3a22"/>
+        <!-- brasas -->
+        <circle class="brasa-anim" cx="238" cy="212" r="5" fill="#ff7b33"/>
+        <circle class="brasa-anim2" cx="262" cy="215" r="4" fill="#ffb347"/>
+        <circle class="brasa-anim" cx="284" cy="211" r="5" fill="#ff7b33"/>
+        <!-- pés -->
+        <rect x="105" y="220" width="16" height="18" fill="#1c1108"/>
+        <rect x="399" y="220" width="16" height="18" fill="#1c1108"/>
+      </svg>
+
+      <div class="hero-info" aria-label="Informações rápidas">
+        <span>🔥 Fogão a lenha aceso o dia todo</span>
+        <span>👨‍👩‍👧 Ambiente familiar</span>
+        <span>🎶 Música caipira aos domingos</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE ============ -->
+  <section id="sobre">
+    <div class="container sobre-grid">
+      <div class="sobre-txt">
+        <span class="section-tag">Nossa história</span>
+        <h2 class="section-title">Receita de família, fogo de verdade</h2>
+        <p>A história do <strong>Lenha &amp; Fornalha</strong> começou na cozinha da Dona Rita, lá no interior de Minas, onde o fogão a lenha nunca apagava: era nele que saíam o feijão tropeiro dos domingos, o frango caipira apurado sem pressa e o doce de leite mexido no tacho de cobre.</p>
+        <p>Quando a família se mudou para <strong>São Roque</strong>, trouxe junto as panelas de barro, o caderno de receitas manchado de gordura e a certeza de que comida boa é comida feita devagar. Em 2012, abrimos as portas na <strong>Rota do Vinho</strong> com um fogão a lenha construído tijolo por tijolo — e ele segue aceso o dia todo, como manda a tradição.</p>
+        <p>Aqui, quem chega é recebido como visita de casa mineira: com café passado na hora, cheiro de lenha no ar e prato farto na mesa. <strong>Uai, pode entrar que a casa é sua.</strong></p>
+        <div class="sobre-numeros" aria-label="Números da casa">
+          <div><b>2012</b><span>desde</span></div>
+          <div><b>14h</b><span>de fogo por dia</span></div>
+          <div><b>100%</b><span>receitas de família</span></div>
+        </div>
+      </div>
+      <div class="panela-card">
+        <svg viewBox="0 0 300 190" role="img" aria-label="Panela de barro fumegante sobre o fogão a lenha">
+          <path d="M110 34c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <path d="M150 28c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
+          <path d="M190 34c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+          <path d="M62 78h176l-14 62a16 16 0 0 1-16 12H92a16 16 0 0 1-16-12z" fill="#8a4a28"/>
+          <rect x="52" y="66" width="196" height="14" rx="7" fill="#6e3a1f"/>
+          <circle cx="150" cy="58" r="9" fill="#f2a541"/>
+          <path d="M62 96h176" stroke="#6e3a1f" stroke-width="4" opacity=".6"/>
+          <rect x="30" y="158" width="240" height="10" rx="5" fill="#241408"/>
+          <circle cx="95" cy="150" r="6" fill="#ff7b33"/>
+          <circle cx="140" cy="153" r="5" fill="#ffb347"/>
+          <circle cx="185" cy="150" r="6" fill="#ff7b33"/>
+          <circle cx="225" cy="153" r="5" fill="#ffb347"/>
+        </svg>
+        <h3>Panela de barro, colher de pau</h3>
+        <p>Nada de atalhos: nossos pratos são preparados em panelas de barro e ferro, no tempo que a receita pede — nem um minuto a menos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARDÁPIO ============ -->
+  <section class="cardapio" id="cardapio">
+    <div class="container">
+      <span class="section-tag">Cardápio</span>
+      <h2 class="section-title">Do fogão pra sua mesa</h2>
+      <p class="section-sub">Pratos servidos em travessas de barro, pra compartilhar sem pressa. Preços por porção que serve bem 2 a 3 pessoas, salvo indicação.</p>
+
+      <div class="filtros" role="group" aria-label="Filtrar pratos por categoria">
+        <button class="filtro ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button class="filtro" data-filtro="fogao" aria-pressed="false">Do fogão</button>
+        <button class="filtro" data-filtro="acompanhamentos" aria-pressed="false">Acompanhamentos</button>
+        <button class="filtro" data-filtro="sobremesas" aria-pressed="false">Sobremesas</button>
+        <button class="filtro" data-filtro="casa" aria-pressed="false">Da casa</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <!-- Do fogão -->
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Feijão Tropeiro da Dona Rita</h3><span class="preco">R$ 64</span></div>
+          <p>Feijão carioca com farinha de mandioca, linguiça artesanal, bacon, ovos caipiras e couve fatiada fininha. O prato que deu nome à casa.</p>
+          <span class="selo">★ O mais pedido</span>
+        </article>
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Frango com Quiabo</h3><span class="preco">R$ 68</span></div>
+          <p>Frango caipira apurado por horas no molho de tomate caseiro, com quiabo fresco e cheiro-verde. Acompanha angu mole e arroz soltinho.</p>
+        </article>
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Leitão à Pururuca</h3><span class="preco">R$ 98</span></div>
+          <p>Leitão assado lentamente no forno a lenha até a pele pururucar. Aos sábados e domingos, enquanto durar — chega cedo!</p>
+          <span class="selo">Fim de semana</span>
+        </article>
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Costelinha com Mandioca</h3><span class="preco">R$ 82</span></div>
+          <p>Costelinha de porco cozida na própria gordura até desmanchar, servida com mandioca amarela cozida na manteiga de garrafa.</p>
+        </article>
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Tutu de Feijão</h3><span class="preco">R$ 58</span></div>
+          <p>Tutu cremoso com torresmo crocante por cima, bisteca acebolada, couve e ovo frito de gema mole. Conforto em forma de prato.</p>
+        </article>
+        <article class="prato" data-cat="fogao">
+          <span class="cat">Do fogão</span>
+          <div class="prato-topo"><h3>Galinhada Mineira</h3><span class="preco">R$ 72</span></div>
+          <p>Arroz cozido no caldo da galinha caipira, com açafrão-da-terra, pimenta-de-cheiro e pequi (quando é época). Panela inteira pra mesa.</p>
+        </article>
+
+        <!-- Acompanhamentos -->
+        <article class="prato" data-cat="acompanhamentos">
+          <span class="cat">Acompanhamentos</span>
+          <div class="prato-topo"><h3>Angu Mole da Casa</h3><span class="preco">R$ 18</span></div>
+          <p>Fubá de milho cozido devagar, mexido na colher de pau até ficar cremoso. Par perfeito do frango com quiabo.</p>
+        </article>
+        <article class="prato" data-cat="acompanhamentos">
+          <span class="cat">Acompanhamentos</span>
+          <div class="prato-topo"><h3>Couve na Manteiga</h3><span class="preco">R$ 16</span></div>
+          <p>Couve fatiada na ponta da faca, refogada rapidinho na manteiga com alho dourado. Simples e inesquecível.</p>
+        </article>
+        <article class="prato" data-cat="acompanhamentos">
+          <span class="cat">Acompanhamentos</span>
+          <div class="prato-topo"><h3>Torresmo Crocante</h3><span class="preco">R$ 28</span></div>
+          <p>Torresmo de barriga pururucado na hora, com limão caipira e molho de pimenta da casa. Pra abrir o apetite (e acompanhar a cachaça).</p>
+          <span class="selo">Pra petiscar</span>
+        </article>
+        <article class="prato" data-cat="acompanhamentos">
+          <span class="cat">Acompanhamentos</span>
+          <div class="prato-topo"><h3>Pão de Queijo da Fornalha</h3><span class="preco">R$ 14</span></div>
+          <p>Cestinha com 6 pães de queijo assados no forno a lenha, com queijo da Serra da Canastra. Sai fornada toda hora.</p>
+        </article>
+
+        <!-- Sobremesas -->
+        <article class="prato" data-cat="sobremesas">
+          <span class="cat">Sobremesas</span>
+          <div class="prato-topo"><h3>Doce de Leite do Tacho</h3><span class="preco">R$ 16</span></div>
+          <p>Doce de leite cremoso feito no tacho de cobre, servido com queijo minas frescal. Receita da Dona Rita, sem mudar uma vírgula.</p>
+        </article>
+        <article class="prato" data-cat="sobremesas">
+          <span class="cat">Sobremesas</span>
+          <div class="prato-topo"><h3>Goiabada com Queijo</h3><span class="preco">R$ 14</span></div>
+          <p>O clássico Romeu e Julieta: goiabada cascão em fatias generosas com queijo minas. Simples como tem que ser.</p>
+        </article>
+        <article class="prato" data-cat="sobremesas">
+          <span class="cat">Sobremesas</span>
+          <div class="prato-topo"><h3>Pudim de Leite Condensado</h3><span class="preco">R$ 15</span></div>
+          <p>Pudim lisinho, sem furinhos, com calda de caramelo caprichada. Assado em banho-maria no forno a lenha.</p>
+        </article>
+        <article class="prato" data-cat="sobremesas">
+          <span class="cat">Sobremesas</span>
+          <div class="prato-topo"><h3>Ambrosia da Vovó</h3><span class="preco">R$ 15</span></div>
+          <p>Ambrosia de ovos e leite com toque de canela e cravo, servida geladinha na compoteira, como antigamente.</p>
+        </article>
+
+        <!-- Da casa -->
+        <article class="prato" data-cat="casa">
+          <span class="cat">Da casa</span>
+          <div class="prato-topo"><h3>Cachaças Artesanais da Rota</h3><span class="preco">R$ 12<span style="font-size:.8rem"> /dose</span></span></div>
+          <p>Seleção de cachaças artesanais de alambique da região: branca, envelhecida em carvalho e a nossa infusionada com rapadura.</p>
+          <span class="selo">Só para maiores de 18 anos</span>
+        </article>
+        <article class="prato" data-cat="casa">
+          <span class="cat">Da casa</span>
+          <div class="prato-topo"><h3>Café Passado no Cooador</h3><span class="preco">R$ 7</span></div>
+          <p>Café coado na hora no coador de pano, servido na canequinha de ágata com um pedaço de bolo de fubá. Por conta da casa na primeira visita.</p>
+        </article>
+        <article class="prato" data-cat="casa">
+          <span class="cat">Da casa</span>
+          <div class="prato-topo"><h3>Limonada com Rapadura</h3><span class="preco">R$ 10</span></div>
+          <p>Limão caipira batido com rapadura e hortelã do nosso canteiro. A jarra de 1 litro sai por R$ 26 pra mesa toda.</p>
+        </article>
+      </div>
+
+      <p class="cardapio-nota">Cardápio de demonstração — pratos, preços e disponibilidade fictícios. Almoço servido todos os dias; o leitão à pururuca é exclusivo de sábado e domingo.</p>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIÊNCIA ============ -->
+  <section id="experiencia">
+    <div class="container">
+      <span class="section-tag">Como funciona</span>
+      <h2 class="section-title">A experiência Lenha &amp; Fornalha</h2>
+      <p class="section-sub">Mais do que almoçar: é passar o dia no sítio, sem sair da cidade. Chegue, sente-se à sombra e deixe o fogão trabalhar.</p>
+
+      <div class="exp-grid">
+        <article class="exp-card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c1.6 3-2 4.2-1 6.8.6 1.6 2.6 1.8 3.2.3C16 10.4 17 12.6 17 15a5 5 0 1 1-10 0c0-2.6 1.6-4.2 2.6-5.8.5 1 1.3 1.3 2.1 1.1C11.2 8 10.6 5 12 2z" fill="#fff"/><rect x="4" y="20.4" width="16" height="2.2" rx="1.1" fill="#fff"/></svg>
+          </div>
+          <h3>Almoço no fogão a lenha</h3>
+          <p>As panelas ficam sobre a chapa, fumegando o dia todo. Você se serve direto do fogão, no esquema de comida de fazenda, quantas vezes quiser nos pratos do dia.</p>
+        </article>
+        <article class="exp-card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M3 11l9-7 9 7v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 20z" fill="#fff" opacity=".95"/><rect x="9.5" y="14" width="5" height="7.5" fill="#b4552d"/></svg>
+          </div>
+          <h3>Ambiente rústico</h3>
+          <p>Salão de tijolinho e madeira de demolição, mesas grandes pra família inteira, redes na varanda e cheiro de lenha no ar. Sem pressa, sem frescura.</p>
+        </article>
+        <article class="exp-card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" fill="#fff"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5v.5H4z" fill="#fff" opacity=".9"/></svg>
+          </div>
+          <h3>Espaço kids</h3>
+          <p>Cantinho das crianças com brinquedos de madeira, giz e lousa — e menu kids com mini galinhada. Os pequenos se divertem enquanto o almoço sai sem correria.</p>
+        </article>
+        <article class="exp-card">
+          <div class="icone" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M9 18.5A2.5 2.5 0 1 1 6.5 16c.5 0 1 .1 1.5.4V5l11-2v11.5a2.5 2.5 0 1 1-1.5-2.3V6L9 7.6z" fill="#fff"/></svg>
+          </div>
+          <h3>Música caipira ao vivo</h3>
+          <p>Aos domingos, a partir das 12h, dupla de viola caipira no salão tocando os clássicos de raiz. Pede sua moda que, se eles souberem, sai na hora.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DEPOIMENTOS ============ -->
+  <section class="depoimentos" id="depoimentos">
+    <div class="container">
+      <span class="section-tag">Quem já veio</span>
+      <h2 class="section-title">Depoimentos de quem almoçou com a gente</h2>
+      <div class="depo-grid">
+        <blockquote class="depo">
+          <div class="estrelas" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“O tropeiro me fez chorar de saudade da casa da minha avó em Minas. E o leitão à pururuca é o melhor que já comi na vida, sem exagero.”</p>
+          <footer>Marlene C.<span>Sorocaba-SP · veio com a família</span></footer>
+        </blockquote>
+        <blockquote class="depo">
+          <div class="estrelas" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Parada obrigatória na Rota do Vinho. Ambiente gostoso, criançada solta no espaço kids e a gente almoçando sem pressa, ouvindo viola. Voltamos todo mês.”</p>
+          <footer>Ricardo e Paula M.<span>São Paulo-SP · turistas de fim de semana</span></footer>
+        </blockquote>
+        <blockquote class="depo">
+          <div class="estrelas" aria-label="Avaliação de 5 de 5 estrelas">★★★★★</div>
+          <p>“Atendimento de casa de vó: o dono passa na mesa, pergunta se quer repetir e ainda manda um cafézinho por conta. O doce de leite do tacho é um perigo.”</p>
+          <footer>João Pedro S.<span>São Roque-SP · cliente de todo domingo</span></footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HORÁRIOS, LOCAL E RESERVA ============ -->
+  <section id="visita">
+    <div class="container">
+      <span class="section-tag">Planeje sua visita</span>
+      <h2 class="section-title">Horários &amp; localização</h2>
+      <p class="section-sub" style="margin-bottom:30px">Estamos na Rota do Vinho, a poucos minutos do centro de São Roque — com estacionamento no local.</p>
+
+      <div class="visita-grid">
+        <div class="info-card">
+          <h3>Funcionamento</h3>
+          <ul class="info-lista">
+            <li><b>Segunda a sexta</b><span>11h às 15h · almoço do fogão</span></li>
+            <li><b>Sábado</b><span>11h às 22h · com leitão à pururuca</span></li>
+            <li><b>Domingo</b><span>11h às 17h · música caipira ao vivo</span></li>
+            <li><b>Endereço</b><span>Estrada do Vinho, km 3,5 — São Roque-SP (endereço fictício)</span></li>
+            <li><b>Telefone</b><span>(11) 4000-0000 (fictício)</span></li>
+            <li><b>Estacionamento</b><span>Gratuito no local</span></li>
+          </ul>
+        </div>
+
+        <div class="form-card" id="reserva">
+          <h3>Reserve sua mesa</h3>
+          <p style="color:var(--texto-suave);font-size:.95rem">Preencha e a gente confirma pelo WhatsApp. Grupos acima de 12 pessoas, fale direto com a casa.</p>
+          <form id="formReserva" novalidate>
+            <label for="nome">Seu nome</label>
+            <input type="text" id="nome" name="nome" placeholder="Ex.: Maria da Silva" required autocomplete="name">
+            <label for="data">Data da visita</label>
+            <input type="date" id="data" name="data" required>
+            <label for="pessoas">Quantas pessoas?</label>
+            <select id="pessoas" name="pessoas" required>
+              <option value="">Selecione…</option>
+              <option>2 pessoas</option>
+              <option>3 pessoas</option>
+              <option>4 pessoas</option>
+              <option>5 pessoas</option>
+              <option>6 pessoas</option>
+              <option>7 a 12 pessoas</option>
+              <option>Grupo (mais de 12)</option>
+            </select>
+            <button type="submit" class="btn btn-brasa" style="margin-top:20px;width:100%">Solicitar reserva</button>
+            <p class="form-msg" id="formMsg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="container">
+    <span class="logo-txt serif" style="color:var(--creme-claro)">Lenha &amp; Fornalha</span>
+    <p>Comida mineira no fogão a lenha · Estrada do Vinho, km 3,5 — São Roque-SP · (11) 4000-0000</p>
+    <p>Restaurante fictício criado para demonstração de portfólio. Pratos, preços, endereço e depoimentos são ilustrativos.</p>
+    <p class="creditos">Site de demonstração criado por Vinícius Almendanha de Souza — portfólio de criação de sites.</p>
+  </div>
+</footer>
+
+<a class="whats" href="#" aria-label="Conversar pelo WhatsApp">
+  <svg viewBox="0 0 32 32" role="img" aria-label="Ícone do WhatsApp"><path fill="#fff" d="M16 3C9.4 3 4 8.4 4 15c0 2.4.7 4.6 2 6.5L4 29l7.7-2c1.8 1 3.9 1.5 6 1.5 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.9 0-3.7-.5-5.3-1.5l-.4-.2-4 1 1.1-3.9-.3-.4A9.8 9.8 0 0 1 6.2 15C6.2 9.6 10.6 5.2 16 5.2S25.8 9.6 25.8 15 21.4 24.8 16 24.8zm5.4-7.3c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.1c-.2.2-.3.2-.6.1a11.6 11.6 0 0 1-5.7-5c-.4-.7.4-.7 1.2-2.2.1-.3 0-.5-.1-.7l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.3 5.2 4.6.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<script>
+  // Menu mobile
+  var menuBtn = document.getElementById('menuBtn');
+  var navMobile = document.getElementById('navMobile');
+  menuBtn.addEventListener('click', function () {
+    var aberto = navMobile.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', aberto ? 'true' : 'false');
+    menuBtn.textContent = aberto ? '✕' : '☰';
+    menuBtn.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+  navMobile.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      navMobile.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.textContent = '☰';
+    });
+  });
+
+  // Filtro de categorias do cardápio
+  var filtros = document.querySelectorAll('.filtro');
+  var pratos = document.querySelectorAll('.prato');
+  filtros.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+      filtros.forEach(function (b) {
+        b.classList.remove('ativo');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      botao.classList.add('ativo');
+      botao.setAttribute('aria-pressed', 'true');
+      var cat = botao.getAttribute('data-filtro');
+      pratos.forEach(function (prato) {
+        var mostrar = cat === 'todos' || prato.getAttribute('data-cat') === cat;
+        prato.classList.toggle('oculto', !mostrar);
+      });
+    });
+  });
+
+  // Formulário de reserva (demonstração — apenas confirmação local)
+  var form = document.getElementById('formReserva');
+  var msg = document.getElementById('formMsg');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nome = document.getElementById('nome').value.trim();
+    var data = document.getElementById('data').value;
+    var pessoas = document.getElementById('pessoas').value;
+    if (!nome || !data || !pessoas) {
+      msg.textContent = 'Ops! Preencha nome, data e número de pessoas pra gente guardar sua mesa.';
+      msg.classList.add('visivel');
+      return;
+    }
+    var partes = data.split('-');
+    var dataFmt = partes[2] + '/' + partes[1] + '/' + partes[0];
+    msg.textContent = 'Reserva anotada, ' + nome.split(' ')[0] + '! Mesa para ' + pessoas.toLowerCase() + ' no dia ' + dataFmt + '. (Demonstração: em um site real, confirmaríamos pelo seu WhatsApp.)';
+    msg.classList.add('visivel');
+    form.reset();
+  });
+</script>
+</body>
+</html>
