@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Lenha &amp; Fornalha — Comida Mineira no Fogão a Lenha | São Roque-SP</title>
-<meta name="description" content="Restaurante Lenha & Fornalha em São Roque-SP, na Rota do Vinho. Comida mineira de verdade, feita no fogão a lenha: feijão tropeiro, leitão à pururuca, frango com quiabo e sobremesas caseiras. Ambiente rústico e aconchegante para famílias e turistas.">
+<meta name="description" content="Restaurante Lenha & Fornalha em São Roque-SP, na Rota do Vinho. Comida mineira de verdade, feita no fogão a lenha: feijão tropeiro, leitão à pururuca, frango com quiabo, sobremesas caseiras e café da tarde com café no coador e pão de queijo. Ambiente rústico e aconchegante para famílias e turistas.">
 <meta name="theme-color" content="#3b2416">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -111,6 +111,9 @@
   .hero p.sub{color:#e8d3ae;max-width:560px;margin:0 auto 32px}
   .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
   .hero-fogao{width:min(520px,88%);margin:44px auto 0;filter:drop-shadow(0 18px 28px rgba(0,0,0,.45))}
+  .hero-foto{width:min(680px,94%);margin:46px auto 0;border-radius:20px;overflow:hidden;border:4px solid rgba(242,165,65,.45);box-shadow:0 22px 44px rgba(0,0,0,.5);background:rgba(0,0,0,.35)}
+  .hero-foto img{width:100%;height:auto}
+  .hero-foto figcaption{color:#f3ddba;font-size:.9rem;font-style:italic;padding:10px 16px}
   .brasa-anim{animation:pulsar 2.6s ease-in-out infinite;transform-origin:center}
   .brasa-anim2{animation:pulsar 3.4s ease-in-out infinite reverse;transform-origin:center}
   @keyframes pulsar{0%,100%{opacity:.75}50%{opacity:1}}
@@ -127,6 +130,7 @@
     border-radius:var(--raio);padding:30px;color:var(--creme);box-shadow:var(--sombra);text-align:center;
   }
   .panela-card svg{width:min(300px,80%);margin:0 auto 14px}
+  .panela-card .foto-sobre{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-bottom:16px}
   .panela-card h3{color:var(--fogo);font-size:1.35rem;margin-bottom:6px}
   .panela-card p{color:#ecd9b8;font-size:.98rem}
   .sobre-numeros{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:26px}
@@ -157,6 +161,20 @@
   .prato .cat{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--brasa)}
   .prato .selo{align-self:flex-start;background:#f6e3c2;color:#8a5a17;border-radius:999px;font-size:.75rem;font-weight:700;padding:3px 12px}
   .cardapio-nota{margin-top:26px;color:var(--texto-suave);font-size:.92rem;text-align:center}
+  .prato .prato-foto{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:10px;margin-bottom:8px}
+
+  /* ---------- Café da tarde ---------- */
+  .cafe{background:linear-gradient(180deg,var(--creme),var(--creme-claro))}
+  .cafe-grid{display:grid;gap:18px;margin-top:30px}
+  @media(min-width:700px){.cafe-grid{grid-template-columns:1fr 1fr}}
+  .cafe-card{background:var(--papel);border:1px solid #ead9bd;border-radius:var(--raio);overflow:hidden;box-shadow:0 4px 14px rgba(90,58,34,.08)}
+  .cafe-card img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .cafe-card img.obj-baixo{object-position:center 68%}
+  .cafe-card .cafe-txt{padding:20px 22px 24px}
+  .cafe-card h3{font-size:1.28rem;margin-bottom:6px}
+  .cafe-card p{color:var(--texto-suave);font-size:.97rem}
+  .cafe-card .preco-linha{margin-top:12px;color:var(--texto)}
+  .cafe-card .preco-linha strong{font-family:"Fraunces",serif;font-weight:900;color:var(--terracota);font-size:1.18rem}
 
   /* ---------- Experiência ---------- */
   .exp-grid{display:grid;gap:18px;margin-top:34px}
@@ -232,6 +250,7 @@
       <ul class="nav-links">
         <li><a href="#sobre">Sobre</a></li>
         <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#cafe">Café da tarde</a></li>
         <li><a href="#experiencia">Experiência</a></li>
         <li><a href="#depoimentos">Depoimentos</a></li>
         <li><a href="#visita">Horários &amp; Local</a></li>
@@ -243,6 +262,7 @@
   <nav class="nav-mobile" id="navMobile" aria-label="Menu móvel">
     <a href="#sobre">Sobre</a>
     <a href="#cardapio">Cardápio</a>
+    <a href="#cafe">Café da tarde</a>
     <a href="#experiencia">Experiência</a>
     <a href="#depoimentos">Depoimentos</a>
     <a href="#visita">Horários &amp; Local</a>
@@ -263,35 +283,10 @@
         <a class="btn btn-contorno" href="#" aria-label="Reservar mesa pelo WhatsApp">Reservar mesa no WhatsApp</a>
       </div>
 
-      <svg class="hero-fogao" viewBox="0 0 520 250" role="img" aria-label="Ilustração de um fogão a lenha com panela de barro e chamas">
-        <!-- boca do fogão -->
-        <rect x="90" y="70" width="340" height="150" rx="14" fill="#2a1a0e"/>
-        <rect x="90" y="70" width="340" height="150" rx="14" fill="none" stroke="#8a5a33" stroke-width="5"/>
-        <!-- chapa -->
-        <rect x="70" y="52" width="380" height="22" rx="9" fill="#1c1108"/>
-        <!-- panela de barro -->
-        <path d="M185 52c0-26 34-40 75-40s75 14 75 40z" fill="#7a4326"/>
-        <rect x="172" y="48" width="176" height="10" rx="5" fill="#5f3319"/>
-        <circle cx="260" cy="30" r="7" fill="#3b2416"/>
-        <!-- vapor -->
-        <path d="M225 6c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" transform="translate(0,26)"/>
-        <path d="M262 2c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".4" transform="translate(0,26)"/>
-        <path d="M298 6c-5-8 5-11 0-19" stroke="#f7ecd9" stroke-width="4" fill="none" stroke-linecap="round" opacity=".55" transform="translate(0,26)"/>
-        <!-- fornalha com fogo -->
-        <path d="M205 220v-52a55 40 0 0 1 110 0v52z" fill="#170c04"/>
-        <path class="brasa-anim" d="M260 128c7 13-8 17-4.5 27 2 6 10 7 12 1 7 6 10 13 10 21a17.5 17.5 0 1 1-35 0c0-10 6-17 10-23 2 4 5 5.4 8.5 4.4C259.4 147 256 138 260 128z" fill="#f2a541"/>
-        <path class="brasa-anim2" d="M260 152c4 7-4.5 9.6-2.5 15.4 1.2 3.4 5.8 3.8 7 .6 4 3.4 5.8 7.4 5.8 11.8a10.3 10.3 0 1 1-20.6 0c0-5.8 3.4-9.8 5.8-13.2 1.2 2.2 3 3 5 2.4-.9-6 0-11.6-.5-17z" fill="#e07b39"/>
-        <!-- lenha -->
-        <rect x="222" y="196" width="76" height="13" rx="6.5" transform="rotate(-7 260 202)" fill="#8a5a33"/>
-        <rect x="224" y="200" width="72" height="13" rx="6.5" transform="rotate(8 260 206)" fill="#5a3a22"/>
-        <!-- brasas -->
-        <circle class="brasa-anim" cx="238" cy="212" r="5" fill="#ff7b33"/>
-        <circle class="brasa-anim2" cx="262" cy="215" r="4" fill="#ffb347"/>
-        <circle class="brasa-anim" cx="284" cy="211" r="5" fill="#ff7b33"/>
-        <!-- pés -->
-        <rect x="105" y="220" width="16" height="18" fill="#1c1108"/>
-        <rect x="399" y="220" width="16" height="18" fill="#1c1108"/>
-      </svg>
+      <figure class="hero-foto">
+        <img src="assets/fogao-lenha.jpg" alt="Fogão a lenha de tijolos com panela de ferro sobre a chapa e o fogo aceso" width="1200" height="800">
+        <figcaption>O fogão a lenha da casa, aceso desde cedo — é dele que sai tudo, fumegando o dia todo.</figcaption>
+      </figure>
 
       <div class="hero-info" role="group" aria-label="Informações rápidas">
         <span>🔥 Fogão a lenha aceso o dia todo</span>
@@ -317,20 +312,7 @@
         </div>
       </div>
       <div class="panela-card">
-        <svg viewBox="0 0 300 190" role="img" aria-label="Panela de barro fumegante sobre o fogão a lenha">
-          <path d="M110 34c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
-          <path d="M150 28c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
-          <path d="M190 34c-6-10 6-13 0-24" stroke="#f7ecd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
-          <path d="M62 78h176l-14 62a16 16 0 0 1-16 12H92a16 16 0 0 1-16-12z" fill="#8a4a28"/>
-          <rect x="52" y="66" width="196" height="14" rx="7" fill="#6e3a1f"/>
-          <circle cx="150" cy="58" r="9" fill="#f2a541"/>
-          <path d="M62 96h176" stroke="#6e3a1f" stroke-width="4" opacity=".6"/>
-          <rect x="30" y="158" width="240" height="10" rx="5" fill="#241408"/>
-          <circle cx="95" cy="150" r="6" fill="#ff7b33"/>
-          <circle cx="140" cy="153" r="5" fill="#ffb347"/>
-          <circle cx="185" cy="150" r="6" fill="#ff7b33"/>
-          <circle cx="225" cy="153" r="5" fill="#ffb347"/>
-        </svg>
+        <img class="foto-sobre" src="assets/cozinheira-fogao.jpg" alt="Cozinheira preparando a comida em panelas de ferro sobre um fogão a lenha de barro, com o fogo aceso" loading="lazy">
         <h3>Panela de barro, colher de pau</h3>
         <p>Nada de atalhos: nossos pratos são preparados em panelas de barro e ferro, no tempo que a receita pede — nem um minuto a menos.</p>
       </div>
@@ -355,12 +337,14 @@
       <div class="menu-grid" id="menuGrid">
         <!-- Do fogão -->
         <article class="prato" data-cat="fogao">
+          <img class="prato-foto" src="assets/feijao-tropeiro.jpg" alt="Panelinha de ferro com feijão e carnes apuradas, acompanhada de farofa" loading="lazy">
           <span class="cat">Do fogão</span>
           <div class="prato-topo"><h3>Feijão Tropeiro da Dona Rita</h3><span class="preco">R$ 64</span></div>
           <p>Feijão carioca com farinha de mandioca, linguiça artesanal, bacon, ovos caipiras e couve fatiada fininha. O prato que deu nome à casa.</p>
           <span class="selo">★ O mais pedido</span>
         </article>
         <article class="prato" data-cat="fogao">
+          <img class="prato-foto" src="assets/frango-caipira.jpg" alt="Frango caipira ensopado no molho com batatas e cheiro-verde, servido em prato fundo" loading="lazy">
           <span class="cat">Do fogão</span>
           <div class="prato-topo"><h3>Frango com Quiabo</h3><span class="preco">R$ 68</span></div>
           <p>Frango caipira apurado por horas no molho de tomate caseiro, com quiabo fresco e cheiro-verde. Acompanha angu mole e arroz soltinho.</p>
@@ -372,11 +356,13 @@
           <span class="selo">Fim de semana</span>
         </article>
         <article class="prato" data-cat="fogao">
+          <img class="prato-foto" src="assets/costelinha.jpg" alt="Costelinha de porco caramelizada assando na grelha, suculenta e dourada" loading="lazy">
           <span class="cat">Do fogão</span>
           <div class="prato-topo"><h3>Costelinha com Mandioca</h3><span class="preco">R$ 82</span></div>
           <p>Costelinha de porco cozida na própria gordura até desmanchar, servida com mandioca amarela cozida na manteiga de garrafa.</p>
         </article>
         <article class="prato" data-cat="fogao">
+          <img class="prato-foto" src="assets/mesa-mineira.jpg" alt="Mesa mineira farta com feijão em panela de barro, arroz soltinho, couve fatiada, farofa, vinagrete e fatias de laranja" loading="lazy">
           <span class="cat">Do fogão</span>
           <div class="prato-topo"><h3>Tutu de Feijão</h3><span class="preco">R$ 58</span></div>
           <p>Tutu cremoso com torresmo crocante por cima, bisteca acebolada, couve e ovo frito de gema mole. Conforto em forma de prato.</p>
@@ -399,6 +385,7 @@
           <p>Couve fatiada na ponta da faca, refogada rapidinho na manteiga com alho dourado. Simples e inesquecível.</p>
         </article>
         <article class="prato" data-cat="acompanhamentos">
+          <img class="prato-foto" src="assets/torresmo.jpg" alt="Tigela cheia de torresmo crocante e dourado, recém-pururucado" loading="lazy">
           <span class="cat">Acompanhamentos</span>
           <div class="prato-topo"><h3>Torresmo Crocante</h3><span class="preco">R$ 28</span></div>
           <p>Torresmo de barriga pururucado na hora, com limão caipira e molho de pimenta da casa. Pra abrir o apetite (e acompanhar a cachaça).</p>
@@ -452,6 +439,34 @@
       </div>
 
       <p class="cardapio-nota">Cardápio de demonstração — pratos, preços e disponibilidade fictícios. Almoço servido todos os dias; o leitão à pururuca é exclusivo de sábado e domingo.</p>
+    </div>
+  </section>
+
+  <!-- ============ CAFÉ DA TARDE ============ -->
+  <section class="cafe" id="cafe">
+    <div class="container">
+      <span class="section-tag">Tradição mineira</span>
+      <h2 class="section-title">Café da tarde mineiro</h2>
+      <p class="section-sub">Em Minas, visita boa a gente recebe com café passado na hora e pão de queijo saindo do forno. Aqui na casa não é diferente: depois do almoço, a mesa do café da tarde fica posta, sem pressa e sem hora pra acabar a prosa.</p>
+
+      <div class="cafe-grid">
+        <article class="cafe-card">
+          <img src="assets/cafe-coador.jpg" alt="Café sendo passado no coador de pano, caindo na canequinha de ágata verde" loading="lazy">
+          <div class="cafe-txt">
+            <h3>Café passado no coador de pano</h3>
+            <p>Sem máquina e sem atalho: água fervida no fogão a lenha, coador de pano e aquele perfume que toma conta do salão. Servido na canequinha de ágata, com um pedaço de bolo de fubá da casa.</p>
+            <p class="preco-linha"><strong>R$ 7</strong> · a canequinha</p>
+          </div>
+        </article>
+        <article class="cafe-card">
+          <img class="obj-baixo" src="assets/pao-de-queijo.jpg" alt="Pães de queijo dourados e crocantes, recém-saídos do forno, servidos em prato branco" loading="lazy">
+          <div class="cafe-txt">
+            <h3>Pão de queijo saindo do forno</h3>
+            <p>Receita com queijo da Serra da Canastra, assado no forno a lenha em fornadas pequenas ao longo do dia — pra chegar à mesa sempre quentinho: crocante por fora, macio e puxa-puxa por dentro.</p>
+            <p class="preco-linha"><strong>R$ 14</strong> · cestinha com 6 unidades</p>
+          </div>
+        </article>
+      </div>
     </div>
   </section>
 
